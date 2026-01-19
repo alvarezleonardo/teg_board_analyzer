@@ -1,0 +1,26 @@
+# Analizador de Tablero de TEG - Dependencias
+# Python 3.8+
+
+# Procesamiento de imágenes
+opencv-python-headless>=4.5.0
+Pillow>=8.0.0
+
+# Cálculo numérico
+numpy>=1.20.0,<2.0.0
+
+# Visualización
+matplotlib>=3.3.0
+
+# Análisis de datos
+pandas>=1.2.0
+
+# Machine Learning y procesamiento de imágenes avanzado
+scikit-learn>=0.24.0
+scikit-image>=0.18.0
+
+# Notebooks (opcional, para Jupyter)
+jupyter>=1.0.0
+notebook>=6.0.0
+
+# Exportación a Excel (opcional)
+openpyxl>=3.0.0
