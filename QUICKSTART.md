@@ -1,49 +1,49 @@
-# 🚀 Inicio Rápido
+# Inicio Rápido
 
 Guía de 5 minutos para empezar a usar el Analizador de Tablero de TEG.
 
 ---
 
-## ⚡ En 3 Pasos
+## En 3 Pasos
 
-### 1️⃣ Instalar (1 minuto)
+### 1. Instalar (1 minuto)
 
 ```bash
 # Clonar repositorio
-git clone https://github.com/tuusuario/teg-board-analyzer.git
-cd teg-board-analyzer
+git clone https://github.com/alvarezleonardo/teg_board_analyzer.git
+cd teg_board_analyzer
 
 # Instalar dependencias
 pip install -r requirements.txt
 ```
 
-### 2️⃣ Preparar Foto (1 minuto)
+### 2. Preparar Foto (1 minuto)
 
 Toma una foto de tu tablero:
-- 📸 Desde arriba (perpendicular)
-- 💡 Con buena iluminación
-- ✅ Tablero completo visible
+- Desde arriba (perpendicular)
+- Con buena iluminación
+- Tablero completo visible
 
-Guárdala como `mi_tablero.jpg`
+Para probar sin foto propia, el repositorio incluye la imagen de ejemplo `imagen3.jpeg`. Si usás tu foto, guardala en la carpeta del proyecto (por ejemplo `mi_tablero.jpg`).
 
-### 3️⃣ Analizar (3 minutos)
+### 3. Analizar (3 minutos)
 
-#### Opción A: Notebook (Recomendado)
+#### Opción A: Notebook (recomendado)
 
 ```bash
 jupyter notebook teg_board_analyzer.ipynb
 ```
 
 En el notebook:
-1. Ejecuta celdas 1-5 (setup)
-2. En celda 13, cambia: `RUTA_IMAGEN = 'mi_tablero.jpg'`
-3. Ejecuta celdas 13-18
-4. ¡Listo! Ve los resultados
+1. Ejecuta las celdas de configuración (imports, `COLORES_FICHAS` y `PAISES_TEG`)
+2. En la celda donde se define la imagen, apuntá a tu foto o a `imagen3.jpeg`
+3. Ejecuta las celdas de análisis y visualización
+4. Revisá los resultados
 
 #### Opción B: Script
 
 ```bash
-python ejemplo_uso.py mi_tablero.jpg
+python ejemplo_uso.py imagen3.jpeg
 ```
 
 Genera automáticamente:
@@ -53,16 +53,16 @@ Genera automáticamente:
 
 ---
 
-## 🎯 Primera Ejecución
+## Primera Ejecución
 
 ### Si las fichas NO se detectan correctamente:
 
-**1. Calibrar regiones automáticamente** (1 minuto) 🤖
+**1. Calibrar regiones automáticamente** (1 minuto)
 
 ```python
 # En el notebook:
-regiones = calibrador_automatico('mi_tablero.jpg', metodo='grid', filas=6, columnas=8)
-analyzer = TEGBoardAnalyzer('mi_tablero.jpg', paises_config=regiones)
+regiones = calibrador_automatico('imagen3.jpeg', metodo='grid', filas=6, columnas=8)
+analyzer = TEGBoardAnalyzer('imagen3.jpeg', paises_config=regiones)
 analyzer.analizar_tablero()
 ```
 
@@ -73,32 +73,32 @@ En el notebook, ejecuta con debug:
 analyzer.detectar_fichas_por_color('Rojo', mostrar_debug=True)
 ```
 
-Ajusta rangos HSV en celda 6 si es necesario.
+Ajusta los rangos HSV de `COLORES_FICHAS` si es necesario.
 
 **3. Calibrar regiones manualmente** (10 minutos)
 
 Si la calibración automática no funciona bien:
 ```python
-herramienta_calibracion('mi_tablero.jpg')
+herramienta_calibracion('imagen3.jpeg')
 ```
 
-Anota coordenadas y actualiza `PAISES_TEG` en celda 6.
+Anota las coordenadas y actualiza `PAISES_TEG`.
 
 ---
 
-## 📊 Resultados Esperados
+## Resultados Esperados
 
 Después del análisis verás:
 
 ### Consola
 ```
-🎲 Analizando tablero de TEG...
+Analizando tablero de TEG...
 
-🔍 Detectando fichas Rojo... ✓ 15 detectadas
-🔍 Detectando fichas Azul... ✓ 12 detectadas
+Detectando fichas Rojo... 15 detectadas
+Detectando fichas Azul... 12 detectadas
 ...
 
-✅ Análisis completo: 68 fichas totales
+Análisis completo: 68 fichas totales
 ```
 
 ### Reporte CSV
@@ -115,7 +115,7 @@ Imagen del tablero con:
 
 ---
 
-## 🔥 Comandos Útiles
+## Comandos Útiles
 
 ### Crear imagen de prueba (sin tablero físico)
 ```python
@@ -136,39 +136,38 @@ df.to_csv('mi_reporte.csv')
 
 ---
 
-## ❓ Problemas Comunes
+## Problemas Comunes
 
 | Problema | Solución Rápida |
 |----------|----------------|
 | "No module named 'cv2'" | `pip install opencv-python-headless` |
 | No detecta fichas | Ajustar rangos HSV (ver `docs/calibracion.md`) |
-| Fichas en país incorrecto | Calibrar regiones (celda 11) |
+| Fichas en país incorrecto | Calibrar regiones (`herramienta_calibracion`) |
 | Muchos falsos positivos | Aumentar área mínima en código |
 
-📚 **Más ayuda**: Ver `docs/troubleshooting.md`
+**Más ayuda**: Ver `docs/troubleshooting.md`
 
 ---
 
-## 🎓 Aprender Más
+## Aprender Más
 
 - **Calibración completa**: `docs/calibracion.md`
 - **Solucionar problemas**: `docs/troubleshooting.md`
 - **Documentación completa**: `README.md`
-- **Estructura del proyecto**: `ESTRUCTURA.md`
 
 ---
 
-## 💡 Tips Pro
+## Tips Pro
 
 ### Mejor calidad de foto
 ```bash
 # Reducir tamaño si es muy grande
-convert mi_tablero.jpg -resize 1920x1080 mi_tablero_optimizado.jpg
+convert imagen3.jpeg -resize 1920x1080 imagen3_optimizada.jpg
 ```
 
 ### Análisis rápido (solo visualización)
 ```python
-analyzer = TEGBoardAnalyzer('tablero.jpg')
+analyzer = TEGBoardAnalyzer('imagen3.jpeg')
 analyzer.analizar_tablero()
 analyzer.visualizar_resultados()
 # Omitir reportes y exportación
@@ -183,7 +182,7 @@ with open('mi_calibracion.json', 'w') as f:
 
 ---
 
-## 🎮 Siguiente Nivel
+## Siguiente Nivel
 
 Una vez que funcione básicamente:
 
@@ -194,7 +193,7 @@ Una vez que funcione básicamente:
 
 ---
 
-## ✅ Checklist de Inicio
+## Checklist de Inicio
 
 - [ ] Dependencias instaladas
 - [ ] Foto del tablero tomada
@@ -203,10 +202,10 @@ Una vez que funcione básicamente:
 - [ ] Calibración básica realizada
 - [ ] Primeros reportes generados
 
-¡Si completaste todo, ya eres un experto! 🎉
+¡Si completaste todo, ya eres un experto!
 
 ---
 
-**¿Listo para analizar tu primera partida de TEG?** 🎲
+**¿Listo para analizar tu primera partida de TEG?**
 
 *Tiempo total estimado: 5-15 minutos*
