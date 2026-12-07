@@ -1,24 +1,19 @@
-# 📸 Ejemplos de Uso
+# Ejemplos de Uso
 
-Esta carpeta contiene imágenes de ejemplo y casos de uso para probar el sistema TEG Board Analyzer.
+Esta carpeta documenta casos de uso y buenas prácticas para probar TEG Board Analyzer. La imagen de ejemplo del repositorio es `imagen3.jpeg` (en la raíz).
 
-## 📁 Estructura
+## Estructura
 
 ```
 ejemplos/
-├── README.md                    # Este archivo
-├── tablero_ejemplo.jpg          # Foto ejemplo de tablero completo
-├── resultado_ejemplo.png        # Visualización de resultados
-├── tablero_pequeno.jpg          # Ejemplo de imagen pequeña (300x168)
-└── calibracion/
-    ├── america_sur.jpg          # Ejemplos por continente
-    ├── europa.jpg
-    └── asia.jpg
+└── README.md                    # Este archivo
 ```
 
-## 🎯 Casos de Uso
+La imagen de ejemplo incluida en el repositorio es `imagen3.jpeg`, en la raíz del proyecto.
 
-### 1️⃣ Probar sin tablero físico
+## Casos de Uso
+
+### 1. Probar sin tablero físico
 ```python
 # Crear imagen sintética de prueba
 crear_imagen_prueba('ejemplos/tablero_sintetico.jpg', width=1200, height=800)
@@ -28,32 +23,28 @@ analyzer = TEGBoardAnalyzer('ejemplos/tablero_sintetico.jpg')
 analyzer.analizar_tablero()
 ```
 
-### 2️⃣ Aprender calibración
+### 2. Aprender calibración
 ```python
 # Usar imagen de ejemplo para practicar
-herramienta_calibracion('ejemplos/tablero_ejemplo.jpg')
+herramienta_calibracion('imagen3.jpeg')
 ```
 
-### 3️⃣ Comparar resultados
-Usa las imágenes de ejemplo para verificar que tu calibración funciona correctamente.
+### 3. Comparar resultados
+Usa `imagen3.jpeg` para verificar que tu calibración funciona correctamente.
 
-### 4️⃣ Diferentes resoluciones
-- `tablero_ejemplo.jpg`: Imagen de alta resolución (1920x1080+)
-- `tablero_pequeno.jpg`: Imagen pequeña (300x168) para probar auto-ajuste
-
-## ✅ Características de Buenas Fotos
+## Características de Buenas Fotos
 
 Para obtener mejores resultados, tus fotos deben tener:
 
-- ✅ **Iluminación uniforme** sin sombras fuertes
-- ✅ **Ángulo perpendicular** (90°) desde arriba del tablero
-- ✅ **Sin reflejos** ni brillos en las fichas
-- ✅ **Resolución mínima** de 800x600 píxeles
-- ✅ **Tablero completo** visible en el encuadre
-- ✅ **Foco nítido** sin desenfoque
-- ✅ **Formato JPG o PNG** sin compresión excesiva
+- **Iluminación uniforme** sin sombras fuertes
+- **Ángulo perpendicular** (90°) desde arriba del tablero
+- **Sin reflejos** ni brillos en las fichas
+- **Resolución mínima** de 800x600 píxeles
+- **Tablero completo** visible en el encuadre
+- **Foco nítido** sin desenfoque
+- **Formato JPG o PNG** sin compresión excesiva
 
-## 📸 Cómo Tomar Fotos Óptimas
+## Cómo Tomar Fotos Óptimas
 
 ### Configuración Recomendada
 
@@ -70,9 +61,9 @@ Para obtener mejores resultados, tus fotos deben tener:
 - **ISO**: Bajo (100-400) para reducir ruido
 - **Exposición**: Automática o ligeramente sobreexpuesta
 
-## 🚫 Errores Comunes a Evitar
+## Errores Comunes a Evitar
 
-| ❌ Evitar | ✅ Hacer |
+| Evitar | Hacer |
 |----------|---------|
 | Foto en ángulo diagonal | Foto perpendicular |
 | Una sola luz lateral | Iluminación uniforme |
@@ -81,7 +72,7 @@ Para obtener mejores resultados, tus fotos deben tener:
 | Baja resolución (< 800px) | Alta resolución (> 1080p) |
 | Foto movida o borrosa | Foto nítida y enfocada |
 
-## 🔧 Agregar Tus Propios Ejemplos
+## Agregar Tus Propios Ejemplos
 
 Para contribuir con ejemplos al proyecto:
 
@@ -102,35 +93,21 @@ Para contribuir con ejemplos al proyecto:
 - **Uso**: Ejemplo para principiantes
 ```
 
-## 📊 Datasets de Ejemplo
+## Ideas para armar un dataset propio
 
-Si quieres entrenar modelos de ML o hacer análisis estadísticos, considera crear:
+Si querés hacer análisis estadísticos, podés juntar:
 
-- Multiple fotos de la misma partida en diferentes momentos
+- Varias fotos de la misma partida en distintos momentos
 - Fotos del mismo tablero con diferentes iluminaciones
-- Fotos de diferentes versiones/ediciones de TEG
 - Anotaciones manuales de posiciones de fichas (ground truth)
 
-## 🎓 Ejemplos Educativos
+---
 
-Incluimos ejemplos que demuestran:
+**Nota**: el repositorio solo incluye una imagen de ejemplo (`imagen3.jpeg`) para mantener el tamaño pequeño. Para más pruebas:
 
-1. **Detección básica**: Tablero simple con pocos colores
-2. **Caso complejo**: Tablero lleno con 6+ colores
-3. **Mala iluminación**: Cómo NO tomar fotos
-4. **Buena práctica**: Ejemplo ideal de foto
-5. **Imágenes pequeñas**: Funcionamiento con baja resolución
+1. Tomá tus propias fotos siguiendo esta guía.
+2. Creá imágenes sintéticas con `crear_imagen_prueba()` (definida en el notebook).
 
 ---
 
-**📝 Nota**: Por defecto, este repositorio NO incluye imágenes de ejemplo para mantener el tamaño pequeño. 
-
-**Opciones**:
-1. Toma tus propias fotos siguiendo esta guía
-2. Crea imágenes sintéticas con `crear_imagen_prueba()`
-3. Descarga ejemplos desde [Releases](https://github.com/leoalvarez/teg-board-analyzer/releases)
-
----
-
-**¿Dudas?** Abre un [issue](https://github.com/leoalvarez/teg-board-analyzer/issues) con la etiqueta `ejemplos`
-
+**¿Dudas?** Abrí un [issue](https://github.com/alvarezleonardo/teg_board_analyzer/issues) con la etiqueta `ejemplos`.
